@@ -48,12 +48,17 @@ input:focus{outline:none;border-color:var(--teal)}
 table{width:100%;border-collapse:collapse}td,th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.16em}
 .note{color:var(--muted);font-size:.9rem}a{color:var(--teal)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.res a{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);border-radius:10px;padding:13px 16px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.04)}
+.res a:hover{border-color:var(--teal)}
+.res a b{font-size:.95rem;line-height:1.3}
+.res a small{color:var(--muted);font-size:.78rem}
 @media(max-width:700px){.rail{display:none}.topbar,.wrap{margin-left:0}.fields{grid-template-columns:1fr}}
 </style></head><body>
 <nav class="rail"><div class="logo">CC</div>
 <a class="on" href="#"><span>▦</span>Command</a>
 <a href="https://mail.google.com" target="_blank" rel="noopener"><span>✉</span>Mail</a>
-<a href="https://login.salesforce.com" target="_blank" rel="noopener"><span>☁</span>Salesforce</a>
+<a href="https://alephinstitute.lightning.force.com" target="_blank" rel="noopener"><span>☁</span>Salesforce</a>
 <a href="https://calendar.google.com" target="_blank" rel="noopener"><span>▤</span>Calendar</a>
 <a href="#"><span>◎</span>Locator</a>
 <a href="#"><span>⚙</span>Settings</a></nav>
@@ -68,12 +73,36 @@ th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.
 <h1>Central Command</h1>
 <p class="sub">Email, Salesforce, and every agency locator in one place.</p>
 
-<div class="card"><h2>Quick Links</h2><div class="links">
-<a class="link" href="https://mail.google.com" target="_blank" rel="noopener">✉️ Gmail</a>
-<a class="link" href="https://login.salesforce.com" target="_blank" rel="noopener">☁️ Salesforce</a>
-<a class="link" href="https://calendar.google.com" target="_blank" rel="noopener">📅 Calendar</a>
-<a class="link" href="https://drive.google.com" target="_blank" rel="noopener">📁 Drive</a>
+<div class="card"><h2>Core Logins &amp; Daily Tools</h2><div class="res">
+<a href="https://alephinstitute.lightning.force.com" target="_blank" rel="noopener"><b>Salesforce Home</b><small>All Advocacy Cases</small></a>
+<a href="https://alephinstitute.lightning.force.com/lightning/n/Inmate_Inbox" target="_blank" rel="noopener"><b>Inmate Inbox</b><small>All Advocacy Cases</small></a>
+<a href="https://mail.google.com" target="_blank" rel="noopener"><b>Gmail Login</b><small>External &amp; Internal Email</small></a>
+<a href="https://calendar.google.com/" target="_blank" rel="noopener"><b>Google Calendar</b><small>Scheduling (America/Detroit ET)</small></a>
+<a href="https://v2.trackmytime.com/aleph" target="_blank" rel="noopener"><b>Employee / Timesheet Portal</b><small>HR &amp; Payroll</small></a>
+<a href="https://app.telebroad.com/" target="_blank" rel="noopener"><b>Telebroad Teleconsole (VoIP)</b><small>Phone / Voicemail (Ext. 262)</small></a>
+<a href="https://app.slack.com/client/T1S07BKBN/C1S09FQ22" target="_blank" rel="noopener"><b>Slack</b><small>Internal Announcements</small></a>
+<a href="https://aleph-institute.org/" target="_blank" rel="noopener"><b>The Aleph Institute Website</b><small>Organization Public Site</small></a>
 </div></div>
+
+<div class="card"><h2>Primary State DOC Inmate Finders</h2><div class="res">
+<a href="https://www.doc.state.co.us/oss/" target="_blank" rel="noopener"><b>Colorado DOC (CDOC) Offender Search</b><small>Colorado</small></a>
+<a href="https://gdc.georgia.gov/offender-info/find-offender" target="_blank" rel="noopener"><b>Georgia DOC (GDC) Find an Offender</b><small>Georgia</small></a>
+<a href="https://ofdsearch.doc.nv.gov/" target="_blank" rel="noopener"><b>Nevada DOC (NDOC) Inmate Search</b><small>Nevada</small></a>
+<a href="https://www.dac.nc.gov/dac-services/criminal-offender-searches" target="_blank" rel="noopener"><b>North Carolina DAC (NCDAC) Offender Search</b><small>North Carolina</small></a>
+<a href="https://public.doc.state.sc.us/scdc-public/" target="_blank" rel="noopener"><b>DOC Department of Corrections offender search</b><small>South Carolina</small></a>
+<a href="https://vadoc.virginia.gov/general-public/inmate-and-supervisee-locator/" target="_blank" rel="noopener"><b>Virginia DOC (VADOC) Inmate &amp; Supervisee Locator</b><small>Virginia</small></a>
+<a href="https://doc.wa.gov/records/incarcerated-data-search/incarcerated-search" target="_blank" rel="noopener"><b>Washington DOC (WADOC) Incarcerated Search</b><small>Washington</small></a>
+</div></div>
+
+<div class="card"><h2>Federal &amp; County Inmate Finders</h2><div class="res">
+<a href="https://acis.eoir.justice.gov/en/" target="_blank" rel="noopener"><b>Department of Justice Executive Office for Immigration Review</b><small>Federal Immigration Court (EOIR)</small></a>
+<a href="https://www.bop.gov/inmate_locator/index.jsp" target="_blank" rel="noopener"><b>Federal Bureau of Prisons (BOP) Inmate Locator</b><small>Federal (BOP)</small></a>
+<a href="https://locator.ice.gov/" target="_blank" rel="noopener"><b>ICE Online Detainee Locator System (ODLS)</b><small>Immigration Detention (ICE)</small></a>
+<a href="https://vinelink.dhs.gov/" target="_blank" rel="noopener"><b>DHS-VINELink</b><small>Custody &amp; Transfer Tracking</small></a>
+<a href="https://app5.lasd.org/" target="_blank" rel="noopener"><b>Los Angeles County Sheriff's Dept (LASD) Inmate Info</b><small>Los Angeles County</small></a>
+<a href="https://vinelink.vineapps.com/my-info" target="_blank" rel="noopener"><b>Vine Link</b><small>County Inmates</small></a>
+</div></div>
+
 
 <div class="card"><h2>Inmate Locator: pick an agency</h2>
 <div class="locator"><div class="agencies" id="agencies"></div>
@@ -111,14 +140,14 @@ const FIELDS={
 };
 const MANUAL={
  WA:["Washington DOC","https://doc.wa.gov/records/incarcerated-data-search/incarcerated-search","Search opens prefilled. First name must match exactly."],
- GA:["Georgia DOC","https://services.gdc.ga.gov/GDC/OffenderQuery/jsp/OffQryForm.jsp","Accept the disclaimer, then search by name or GDC ID."],
+ GA:["Georgia DOC","https://gdc.georgia.gov/offender-info/find-offender","Accept the disclaimer, then search by name or GDC ID."],
  VA:["Virginia DOC","https://vadoc.virginia.gov/general-public/inmate-and-supervisee-locator","Search by DOC ID, or first name plus full last name."],
  SC:["South Carolina DOC","https://public.doc.state.sc.us/scdc-public/","Search by name or SCDC number. Current custody only."],
- CO:["Colorado DOC","https://www.doc.state.co.us/oss/index.php?ref=home","Enter name or DOC number and solve the counting challenge."],
+ CO:["Colorado DOC","https://www.doc.state.co.us/oss/","Enter name or DOC number and solve the counting challenge."],
  LA:["Louisiana via VINE","https://vinelink.vineapps.com/search/LA/Person","Search by name or ID, or set up custody-change notifications."],
  LASD:["LA County Sheriff Inmate Locator","https://app5.lasd.org/iic/","Enter last name, first name, and date of birth, then solve the reCAPTCHA. New bookings do not appear for at least 2 hours. Phone: (213) 473-6100."],
  ICE:["ICE Detainee Locator","https://locator.ice.gov","Enter the A-number and country of birth, then answer the math question."],
- BOP:["Federal BOP","https://www.bop.gov/Locate","Name search has a reCAPTCHA. Register number search may be smoother."]
+ BOP:["Federal BOP","https://www.bop.gov/inmate_locator/index.jsp","Name search has a reCAPTCHA. Register number search may be smoother."]
 };
 let current=AGENCIES[0];
 const agenciesEl=document.getElementById("agencies"),fieldsEl=document.getElementById("fields"),
