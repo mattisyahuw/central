@@ -60,7 +60,6 @@ th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.
 <a href="https://mail.google.com" target="_blank" rel="noopener"><span>✉</span>Mail</a>
 <a href="https://alephinstitute.lightning.force.com" target="_blank" rel="noopener"><span>☁</span>Salesforce</a>
 <a href="https://calendar.google.com" target="_blank" rel="noopener"><span>▤</span>Calendar</a>
-<a href="#"><span>◎</span>Locator</a>
 <a href="#"><span>⚙</span>Settings</a></nav>
 <header class="topbar">
 <div class="cell"><small>Mission</small><b>ALEPH ADVOCACY</b></div>
@@ -71,7 +70,7 @@ th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.
 </header>
 <div class="wrap">
 <h1>Central Command</h1>
-<p class="sub">Email, Salesforce, and every agency locator in one place.</p>
+<p class="sub">Core tools and every agency locator in one place.</p>
 
 <div class="card"><h2>Core Logins &amp; Daily Tools</h2><div class="res">
 <a href="https://alephinstitute.lightning.force.com" target="_blank" rel="noopener"><b>Salesforce Home</b><small>All Advocacy Cases</small></a>
@@ -104,118 +103,7 @@ th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.
 </div></div>
 
 
-<div class="card"><h2>Inmate Locator: pick an agency</h2>
-<div class="locator"><div class="agencies" id="agencies"></div>
-<div>
-<div class="fields" id="fields"></div>
-<button class="go" onclick="go()">Search</button>
-<button class="go" style="background:var(--teal)" onclick="sendAgent()">Send to Agent</button>
-<p class="note" id="msg"></p>
-</div></div></div>
-
-<div class="card" id="results" style="display:none"></div>
-<p class="note">North Carolina and Nevada search official bulk data instantly in your browser, refreshed from the state files. Other agencies open their official locator. Always verify before acting.</p>
 </div>
 <script>
-const AGENCIES=[
- {id:"NC",name:"North Carolina",sub:"Instant search",color:"#1f4e79",init:"NC",fields:["first","last","docid"]},
- {id:"NV",name:"Nevada",sub:"Instant search",color:"#7a1f1f",init:"NV",fields:["first","last","docid"]},
- {id:"GA",name:"Georgia",sub:"Official site",color:"#205c33",init:"GA",fields:["first","last","gdcid"]},
- {id:"VA",name:"Virginia",sub:"Official site",color:"#333f6e",init:"VA",fields:["first","last","docid"]},
- {id:"SC",name:"South Carolina",sub:"Official site",color:"#5b3a6e",init:"SC",fields:["first","last","scdc"]},
- {id:"WA",name:"Washington",sub:"Official site, prefilled",color:"#14635d",init:"WA",fields:["first","last","docid"]},
- {id:"CO",name:"Colorado",sub:"Official site, CAPTCHA",color:"#8a5a12",init:"CO",fields:["first","last","docid"]},
- {id:"LA",name:"Louisiana",sub:"Via VINE",color:"#6e2c35",init:"LA",fields:["first","last","docid"]},
- {id:"LASD",name:"LA County Sheriff",sub:"Official site",color:"#3d4a1f",init:"LASD",fields:["first","last","dob","booking"]},
- {id:"ICE",name:"ICE",sub:"Detainee locator",color:"#123a5c",init:"ICE",fields:["anumber","country"]},
- {id:"BOP",name:"Federal BOP",sub:"Official site",color:"#4a3b2f",init:"BOP",fields:["first","last","register"]}
-];
-const FIELDS={
- first:["First name",""],last:["Last name",""],
- docid:["DOC / offender ID (optional)",""],gdcid:["GDC ID (optional)",""],
- scdc:["SCDC number (optional)",""],booking:["Booking number (optional)",""],dob:["Date of birth","MM/DD/YYYY"],
- register:["BOP register number (optional)",""],
- anumber:["A-number","9 digits, for example 123456789"],
- country:["Country of birth","For example: Mexico, Israel, Ukraine"]
-};
-const MANUAL={
- WA:["Washington DOC","https://doc.wa.gov/records/incarcerated-data-search/incarcerated-search","Search opens prefilled. First name must match exactly."],
- GA:["Georgia DOC","https://gdc.georgia.gov/offender-info/find-offender","Accept the disclaimer, then search by name or GDC ID."],
- VA:["Virginia DOC","https://vadoc.virginia.gov/general-public/inmate-and-supervisee-locator","Search by DOC ID, or first name plus full last name."],
- SC:["South Carolina DOC","https://public.doc.state.sc.us/scdc-public/","Search by name or SCDC number. Current custody only."],
- CO:["Colorado DOC","https://www.doc.state.co.us/oss/","Enter name or DOC number and solve the counting challenge."],
- LA:["Louisiana via VINE","https://vinelink.vineapps.com/search/LA/Person","Search by name or ID, or set up custody-change notifications."],
- LASD:["LA County Sheriff Inmate Locator","https://app5.lasd.org/iic/","Enter last name, first name, and date of birth, then solve the reCAPTCHA. New bookings do not appear for at least 2 hours. Phone: (213) 473-6100."],
- ICE:["ICE Detainee Locator","https://locator.ice.gov","Enter the A-number and country of birth, then answer the math question."],
- BOP:["Federal BOP","https://www.bop.gov/inmate_locator/index.jsp","Name search has a reCAPTCHA. Register number search may be smoother."]
-};
-let current=AGENCIES[0];
-const agenciesEl=document.getElementById("agencies"),fieldsEl=document.getElementById("fields"),
-results=document.getElementById("results"),msg=document.getElementById("msg");
-function renderAgencies(){
- agenciesEl.innerHTML=AGENCIES.map(a=>
-  `<button class="agency ${a.id===current.id?"on":""}" onclick="pick('${a.id}')">
-   <span class="badge" style="background:${a.color}">${a.init}</span>
-   <span class="txt"><b>${a.name}</b><small>${a.sub}</small></span></button>`).join("");
-}
-function renderFields(){
- fieldsEl.innerHTML=current.fields.map(f=>
-  `<div><label>${FIELDS[f][0]}</label><input id="f_${f}" placeholder="${FIELDS[f][1]}" autocomplete="off"></div>`).join("");
- results.style.display="none";msg.textContent="";
-}
-function pick(id){current=AGENCIES.find(a=>a.id===id);function sendAgent(){
- const entered=current.fields.map(f=>val(f)?FIELDS[f][0].replace(" (optional)","")+": "+val(f):"").filter(Boolean).join("\n");
- const subject="LOCATOR SEARCH: "+current.name;
- const body="Agency: "+current.name+"\n"+entered+"\n\nPlease run this search and reply in chat with custody status, facility, and ID or booking number.";
- window.location.href="mailto:mattiweingarten@muse.ai?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
- msg.textContent="Opening your mail app with the search addressed to your agent. Hit send and the result will come back in chat.";
-}
-renderAgencies();renderFields();
-setInterval(()=>{document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-US",{hour12:false});},1000);}
-function val(f){const el=document.getElementById("f_"+f);return el?el.value.trim():"";}
-const cache={};
-async function load(state){
- if(cache[state])return cache[state];
- msg.textContent="Loading "+state+" data...";
- const res=await fetch("data/"+state.toLowerCase()+".json.gz.b64");
- const bin=Uint8Array.from(atob((await res.text()).trim()),c=>c.charCodeAt(0));
- const stream=new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"));
- cache[state]=JSON.parse(await new Response(stream).text());msg.textContent="";
- return cache[state];
-}
-async function go(){
- results.style.display="none";
- if(MANUAL[current.id]){
-  const m=MANUAL[current.id];let url=m[1];
-  if(current.id==="WA"){url+="?"+new URLSearchParams({field_doc_number_value:val("docid"),field_first_name_value:val("first"),field_last_name_value:val("last")});}
-  const entered=current.fields.map(f=>val(f)?FIELDS[f][0].replace(" (optional)","")+": "+val(f):"").filter(Boolean).join(" · ");
-  results.innerHTML="<h3>"+m[0]+"</h3><p>"+m[2]+"</p>"+(entered?"<p class=note>You entered: "+entered+"</p>":"")+
-   "<p><a target=_blank rel=noopener href=\""+url+"\">Open the official locator</a>"+
-   (entered?" &nbsp;<button onclick=\"navigator.clipboard.writeText('"+entered.replace(/'/g,"")+"');this.textContent='Copied'\" style=\"background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 14px;cursor:pointer\">Copy details</button>":"")+"</p>";
-  results.style.display="block";return;
- }
- const f=val("first").toUpperCase(),l=val("last").toUpperCase(),id=val("docid");
- const data=await load(current.id);
- const hits=data.filter(r=>{
-   if(id&&r[3].replace(/^0+/,"")!==id.replace(/^0+/,""))return false;
-   if(l&&!r[0].startsWith(l))return false;
-   if(f&&!r[1].startsWith(f))return false;
-   return true;}).slice(0,50);
- results.style.display="block";
- if(!hits.length){results.innerHTML="<p>No matches in current custody or supervision. Check spelling, try last name only, or check the official locator for released records.</p>";return;}
- const rows=hits.map(r=>current.id==="NC"
-   ?"<tr><td>"+r[1]+" "+r[2]+" "+r[0]+"</td><td>"+r[3]+"</td><td>"+r[6]+"</td><td>"+r[5]+"</td><td>Birth "+r[4]+" · last movement "+r[7]+"</td></tr>"
-   :"<tr><td>"+r[1]+" "+r[2]+" "+r[0]+"</td><td>"+r[3]+"</td><td>"+r[5]+"</td><td>In custody</td><td>Approx age "+r[4]+"</td></tr>").join("");
- results.innerHTML="<table><tr><th>Name</th><th>ID</th><th>Facility / Location</th><th>Status</th><th>Detail</th></tr>"+rows+"</table>"+
-  (hits.length===50?"<p class=note>Showing first 50. Add a first name or ID to narrow.</p>":"");
-}
-function sendAgent(){
- const entered=current.fields.map(f=>val(f)?FIELDS[f][0].replace(" (optional)","")+": "+val(f):"").filter(Boolean).join("\n");
- const subject="LOCATOR SEARCH: "+current.name;
- const body="Agency: "+current.name+"\n"+entered+"\n\nPlease run this search and reply in chat with custody status, facility, and ID or booking number.";
- window.location.href="mailto:mattiweingarten@muse.ai?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
- msg.textContent="Opening your mail app with the search addressed to your agent. Hit send and the result will come back in chat.";
-}
-renderAgencies();renderFields();
 setInterval(()=>{document.getElementById("clock").textContent=new Date().toLocaleTimeString("en-US",{hour12:false});},1000);
 </script></body></html>
